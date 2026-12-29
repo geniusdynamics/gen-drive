@@ -87,6 +87,7 @@ jobs:
               - 'frontend/src/lib/api/generated/asyncapi/**'
               - 'frontend/package.json'
               - 'frontend/package-lock.json'
+              - '.github/workflows/ci.yml'
             openapi_spec:
               # Every REST/WOPI/WebDAV/NextCloud handler carries
               # `#[utoipa::path(...)]` attributes that feed the OpenAPI
@@ -110,6 +111,7 @@ jobs:
               - 'frontend/src/lib/api/generated/openapi/**'
               - 'frontend/package.json'
               - 'frontend/package-lock.json'
+              - '.github/workflows/ci.yml'
 
   frontend-check:
     name: Frontend — svelte-check, ESLint, Stylelint, Prettier
@@ -188,7 +190,14 @@ jobs:
         run: npm ci
       - name: Regenerate AsyncAPI spec
         # Local equivalent: `just gen-asyncapi-schema` (with `--features dev`).
-        run: cargo run --features dev_tools --bin generate-asyncapi
+        run: |
+          # A hard fork can have no reachable release tag. Use the committed
+          # spec version as generation metadata; the generator still validates it.
+          if ! git describe --tags --abbrev=0 HEAD >/dev/null 2>&1; then
+            OXICLOUD_VERSION=$(git show HEAD:resources/gen/asyncapi.json | jq -er '.info.version | strings')
+            export OXICLOUD_VERSION
+          fi
+          cargo run --features dev_tools --bin generate-asyncapi
       - name: Regenerate TS DTOs (Modelina)
         working-directory: frontend
         run: npm run gen:asyncapi
@@ -275,7 +284,14 @@ jobs:
         run: npm ci
       - name: Regenerate OpenAPI spec
         # Local equivalent: `just gen-openapi-schema` (with `--features dev`).
-        run: cargo run --features dev_tools --bin generate-openapi
+        run: |
+          # Use the same tagless-fork fallback as AsyncAPI. The schema and SDK
+          # still regenerate from source and are checked for drift below.
+          if ! git describe --tags --abbrev=0 HEAD >/dev/null 2>&1; then
+            OXICLOUD_VERSION=$(git show HEAD:resources/gen/openapi.json | jq -er '.info.version | strings')
+            export OXICLOUD_VERSION
+          fi
+          cargo run --features dev_tools --bin generate-openapi
       - name: Regenerate TS SDK (openapi-ts)
         working-directory: frontend
         run: npm run gen:openapi
