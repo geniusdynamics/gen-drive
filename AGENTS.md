@@ -2,7 +2,7 @@
 
 This file provides guidance to coding agents (Claude Code, Codex, Cursor, Aider, …) working with this repository. Claude Code reads it via `@AGENTS.md` in `CLAUDE.md`.
 
-# Purpose — what OxiCloud is, and what it is not
+# Purpose — what Gen Drive is, and what it is not
 
 Read this before designing anything. Most "should we…" questions are answered by
 the scale target rather than by taste.
@@ -22,7 +22,7 @@ the scale target rather than by taste.
   service decomposition) for a load that will never arrive; equally, never ship
   anything O(users) per request, or a table scan that is fine at 50 users and
   fatal at 10k.
-- **Not a mass hoster.** OxiCloud does not claim to serve millions of users on one
+- **Not a mass hoster.** Gen Drive does not claim to serve millions of users on one
   deployment, and trade-offs should not pretend otherwise.
 - **Decentralised by intent.** Many instances federating beats one large instance —
   OpenCloudMesh is one route. Prefer designs that survive "this is one of many
@@ -32,7 +32,7 @@ Targets:
 
 - **Feature ambition: Google Workspace / Office 365.** Breadth of capability is a
   goal, not scope creep.
-- **Collaboration is the main feature axis.** OxiCloud is not a personal backup
+- **Collaboration is the main feature axis.** Gen Drive is not a personal backup
   drive that happens to have sharing bolted on — sharing, shared drives, grants,
   co-editing (WOPI) and live updates are the product. When choosing what to build
   or how to build it, the multi-user case is the primary one, not the case to
@@ -71,8 +71,8 @@ Where two conflict, resilience and security win, and the cost is documented.
 # Architecture
 
 This project is split into two parts:
-- `/src` — OxiCloud Backend server in **Rust**
-- `/frontend` — OxiCloud Frontend: a **SvelteKit (Svelte 5) + TypeScript** single-page app built with Vite
+- `/src` — Gen Drive Backend server in **Rust**
+- `/frontend` — Gen Drive Frontend: a **SvelteKit (Svelte 5) + TypeScript** single-page app built with Vite
 
 > Vite builds the SvelteKit app to `static-dist/`, which the Rust web layer
 > serves in release. The legacy vanilla-JS `/static` frontend has been removed.

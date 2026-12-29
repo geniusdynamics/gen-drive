@@ -1,5 +1,5 @@
 {
-  description = "OxiCloud Nix flake with module";
+  description = "Gen Drive Nix flake with module";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";

@@ -71,6 +71,6 @@
   dotenv.enable = true;
 
   enterShell = ''
-    echo "OxiCloud dev env — Rust $(rustc --version | cut -d' ' -f2), Node $(node --version), Postgres on :5432"
+    echo "Gen Drive dev env — Rust $(rustc --version | cut -d' ' -f2), Node $(node --version), Postgres on :5432"
   '';
 }

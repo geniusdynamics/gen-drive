@@ -1,11 +1,11 @@
-# Installing OxiCloud from a Binary Release
+# Installing Gen Drive from a Binary Release
 
-OxiCloud ships prebuilt binaries for common Linux and macOS platforms
+Gen Drive ships prebuilt binaries for common Linux and macOS platforms
 attached to every tagged release on GitHub. This page covers downloading,
 verifying, and running one.
 
-If you'd rather run OxiCloud as a container, see the Docker image at
-`ghcr.io/atalayalabs/oxicloud`. If you're a Rust developer who just
+If you'd rather run Gen Drive as a container, see the Docker image at
+`ghcr.io/geniusdynamics/gen-drive`. If you're a Rust developer who just
 wants the binary without hand-fetching a tarball, `cargo binstall
 oxicloud` picks the right archive for your host automatically.
 
@@ -29,7 +29,7 @@ prebuilt tarballs.** Intel Mac users have three fallbacks:
 
 1. `cargo install oxicloud --locked --features bundled-assets` from
    source (needs the Rust toolchain).
-2. Docker: `docker pull --platform linux/amd64 ghcr.io/atalayalabs/oxicloud`.
+2. Docker: `docker pull --platform linux/amd64 ghcr.io/geniusdynamics/gen-drive`.
 3. Run one of the two Linux musl tarballs inside a Linux VM
    (Multipass, Lima, UTM, etc.).
 
@@ -75,7 +75,7 @@ The archive contains:
   nfc-filenames`, `oxicloud storage select`, `oxicloud geoip update`),
   and the SvelteKit web
   frontend are all baked in.
-- `example.env` — every OxiCloud environment variable documented with
+- `example.env` — every Gen Drive environment variable documented with
   defaults. Copy to `.env` and edit as needed.
 - `LICENSE` — the project license.
 - `README-install.md` — a shorter version of this page for offline
@@ -176,7 +176,7 @@ Create `/etc/systemd/system/oxicloud.service`:
 
 ```
 [Unit]
-Description=OxiCloud self-hosted cloud storage
+Description=Gen Drive self-hosted cloud storage
 After=network-online.target postgresql.service
 Wants=network-online.target
 
@@ -210,7 +210,7 @@ journalctl -u oxicloud -f
 ```
 
 Terminate the reverse-proxy (nginx, Caddy, HAProxy, Traefik) in front
-of it for TLS and public exposure — OxiCloud itself binds plaintext
+of it for TLS and public exposure — Gen Drive itself binds plaintext
 HTTP on `127.0.0.1` by default.
 
 ## Upgrading
@@ -358,4 +358,4 @@ hand.
   [`docs/config/storage.md`](../config/storage.md) if present, or the
   entries under `OXICLOUD_STORAGE_*` in the environment reference.
 - File a bug or a feature request — GitHub issues at
-  https://github.com/AtalayaLabs/OxiCloud.
+  https://github.com/geniusdynamics/gen-drive.

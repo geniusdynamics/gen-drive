@@ -14,9 +14,9 @@ import { withBase } from "vitepress";
 // the AsyncAPI page uses — one static-generator model, one embed
 // mechanism, easy to reason about.
 //
-// `withBase` honours `base: "/OxiCloud/"` from config.mts so the
+// `withBase` honours `base: "/gen-drive/"` from config.mts so the
 // iframe URL resolves both locally (`/api/openapi/index.html`) and
-// on GitHub Pages (`/OxiCloud/api/openapi/index.html`).
+// on GitHub Pages (`/gen-drive/api/openapi/index.html`).
 const iframeSrc = withBase("/api/openapi/index.html");
 </script>
 

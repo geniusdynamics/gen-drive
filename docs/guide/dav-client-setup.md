@@ -1,11 +1,11 @@
 # DAV Client Setup
 
-This page collects platform-specific connection steps for OxiCloud's WebDAV, CalDAV, and CardDAV endpoints.
+This page collects platform-specific connection steps for Gen Drive's WebDAV, CalDAV, and CardDAV endpoints.
 
 ## Before you start: get an app password
 
 Every DAV client — WebDAV, CalDAV, CardDAV — authenticates with an
-**app password**, not your regular OxiCloud account password. Your
+**app password**, not your regular Gen Drive account password. Your
 account password is deliberately refused on `/webdav/`, `/caldav/`, and
 `/carddav/`. This applies whether you signed up with a password, use
 magic-link login, or authenticate via SSO/OIDC — app passwords are the
@@ -13,7 +13,7 @@ only credential shape that works uniformly across all account types.
 
 **Generate one:**
 
-1. Open OxiCloud in your browser and sign in as usual.
+1. Open Gen Drive in your browser and sign in as usual.
 2. Go to **Profile → App Passwords**.
 3. Click **Create**, give it a memorable name (e.g. "Thunderbird laptop",
    "iPhone contacts"), and copy the token shown once.
@@ -39,7 +39,7 @@ in one specific client.
 1. Open File Explorer
 2. Right-click This PC and choose Add a network location or Map network drive
 3. Enter `https://your-oxicloud-server/webdav/`
-4. Provide your OxiCloud username and an **app password** (see
+4. Provide your Gen Drive username and an **app password** (see
    [above](#before-you-start-get-an-app-password) — your regular account
    password will be rejected)
 
@@ -53,7 +53,7 @@ If Windows refuses the connection, check the `WebClient` service and verify thes
 1. Open Finder
 2. Choose Go -> Connect to Server or press Cmd+K
 3. Enter `https://your-oxicloud-server/webdav/`
-4. Sign in with your OxiCloud username and an **app password** (see
+4. Sign in with your Gen Drive username and an **app password** (see
    [above](#before-you-start-get-an-app-password))
 
 ### Linux

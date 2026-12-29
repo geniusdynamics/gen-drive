@@ -325,7 +325,7 @@ Each step is independently testable:
   only wins on `comp=1 enc=0` blobs (no help on encrypted drives) and
   needs a manifest-aware wire protocol for range reads and client-side
   integrity verification — that's a sync-client feature (manifest-aware
-  by design), not a compression feature. Reopen when the OxiCloud
+  by design), not a compression feature. Reopen when the Gen Drive
   desktop sync client plan lands; until then, serve browsers via
   standard `Content-Encoding`.
 

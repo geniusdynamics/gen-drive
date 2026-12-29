@@ -58,7 +58,7 @@ tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 chrono = { version = "0.4.45", features = ["serde"] }
 # IANA timezone database for CalDAV TZID resolution
 # (`DTSTART;TZID=Europe/Paris:...` → correct UTC instant in the indexed
-# columns — AtalayaLabs/OxiCloud#689). MIT/Apache, pure-Rust tzdata.
+# columns — upstream issue #689). MIT/Apache, pure-Rust tzdata.
 # DST transition evaluation stays client-side: VTIMEZONE blocks (with
 # their RRULEs) are preserved and served verbatim, never evaluated here.
 chrono-tz = "0.10"
@@ -74,7 +74,7 @@ clap = { version = "4", features = ["derive"] }
 # refused ANY property carrying parameters (`DTSTART;VALUE=DATE:...`,
 # `RECURRENCE-ID;VALUE=DATE:...`, `ATTENDEE;CN=…;PARTSTAT=…:mailto:…`).
 # That broke all-day events and made the domain unaware of exception
-# instances (see AtalayaLabs/OxiCloud#528).
+# instances (see upstream issue #528).
 #
 # The crate is the widely-used Rust parser (~1500 SLOC, MIT/Apache),
 # actively maintained by @Peltoche as `ical-rs` on GitHub. It handles

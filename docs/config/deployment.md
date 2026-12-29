@@ -2,11 +2,11 @@
 
 ## Docker Image
 
-OxiCloud uses a multi-stage Alpine build producing a **~40 MB** image:
+Gen Drive uses a multi-stage Alpine build producing a **~40 MB** image:
 
 1. **Base** — shared build dependencies (`musl-dev`, `pkgconfig`, `openssl-dev`, `libpq-dev`)
 2. **Cacher** — pre-builds the dependency layer for fast rebuilds
-3. **Builder** — compiles OxiCloud (`rust:1.94.0-alpine3.23`)
+3. **Builder** — compiles Gen Drive (`rust:1.94.0-alpine3.23`)
 4. **Runtime** — minimal Alpine (`alpine:3.23.3`) with `libgcc`, `ca-certificates`, `libpq`, `tzdata`, `su-exec`
 
 The final image runs as non-root user `oxicloud` (UID/GID 1001 by default — overridable via `PUID`/`PGID`, see [Matching the storage volume's UID/GID](#matching-the-storage-volumes-uidgid) below). Exposed port: **8086**.
@@ -42,7 +42,7 @@ services:
       retries: 5
 
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     restart: always
     build:
       context: .
@@ -126,7 +126,7 @@ Two ways to fix:
 
 ```yaml
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     environment:
       PUID: 568          # TrueNAS Scale app UID
       PGID: 568          # TrueNAS Scale app GID
@@ -139,7 +139,7 @@ Two ways to fix:
 
 ```yaml
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     user: 568:568
     volumes:
       - /mnt/pool/oxicloud-data:/app/storage   # must be chowned 568:568 on the host first
@@ -199,13 +199,13 @@ kubectl logs statefulset/oxicloud -n oxicloud | grep "WOPI discovery loaded"
 
 ## Reverse Proxy & Subpath Deployments
 
-**OxiCloud does not terminate TLS itself.** The server speaks plain HTTP on
+**Gen Drive does not terminate TLS itself.** The server speaks plain HTTP on
 its listen port and expects a reverse proxy in front to handle HTTPS. For
 any internet-facing deployment, running one of the proxies below is the
 recommended shape — without it, cookies, DPoP, OIDC callbacks and share
 links all travel in clear text.
 
-OxiCloud runs happily behind any reverse proxy (nginx, Apache, Caddy, Traefik).
+Gen Drive runs happily behind any reverse proxy (nginx, Apache, Caddy, Traefik).
 Two rules apply to every proxy setup:
 
 1. Set `OXICLOUD_BASE_URL` to the public URL (e.g. `https://cloud.example.com`)
@@ -217,7 +217,7 @@ Two rules apply to every proxy setup:
 
 ### Traefik (Docker Compose, same host)
 
-For a deployment where Traefik and OxiCloud run as containers on the same Docker host, the clean shape is a `docker-compose.override.yml` that attaches OxiCloud to Traefik's external network, drops the host port exposure, and adds the router labels. The base `docker-compose.yml` stays untouched.
+For a deployment where Traefik and Gen Drive run as containers on the same Docker host, the clean shape is a `docker-compose.override.yml` that attaches Gen Drive to Traefik's external network, drops the host port exposure, and adds the router labels. The base `docker-compose.yml` stays untouched.
 
 Prerequisites — created once on the host, outside the compose file:
 
@@ -227,14 +227,14 @@ Prerequisites — created once on the host, outside the compose file:
 docker network create traefik-net
 ```
 
-Then alongside OxiCloud's `docker-compose.yml`:
+Then alongside Gen Drive's `docker-compose.yml`:
 
 ```yaml
 # docker-compose.override.yml — gitignored by Compose convention
 services:
   oxicloud:
     # The committed compose maps 8086 to the host; with Traefik in
-    # front, nothing outside the Docker network should reach OxiCloud
+    # front, nothing outside the Docker network should reach Gen Drive
     # directly. `!reset []` REPLACES the base ports list rather than
     # appending (Compose default list behaviour is merge). Needs
     # Compose v2.24+ — see "Postgres credentials and ports" above.
@@ -253,7 +253,7 @@ services:
       - "traefik.http.routers.oxicloud-secure.entrypoints=websecure"
       - "traefik.http.routers.oxicloud-secure.tls=true"
       - "traefik.http.routers.oxicloud-secure.tls.certresolver=letsencrypt"
-      # Service — the port OxiCloud actually listens on INSIDE the
+      # Service — the port Gen Drive actually listens on INSIDE the
       # container (`OXICLOUD_SERVER_PORT`), not any host-side port.
       - "traefik.http.services.oxicloud.loadbalancer.server.port=8086"
 
@@ -262,7 +262,7 @@ networks:
     external: true
 ```
 
-OxiCloud-side env (set in your `.env`):
+Gen Drive-side env (set in your `.env`):
 
 ```sh
 OXICLOUD_BASE_URL=https://cloud.example.com
@@ -270,7 +270,7 @@ OXICLOUD_BASE_URL=https://cloud.example.com
 # no explicit setting needed. See `example.env` for the full
 # auto-detect matrix.
 
-# REQUIRED when a reverse proxy sits in front. Without it, OxiCloud
+# REQUIRED when a reverse proxy sits in front. Without it, Gen Drive
 # refuses to honour X-Forwarded-For / X-Forwarded-Proto from Traefik,
 # every request looks like it came from the Docker bridge gateway,
 # and DPoP breaks with `dpop.verify_failed reason=wrong_htu` because
@@ -333,7 +333,7 @@ WebSocket upgrade (message bus, WOPI, collab) works without any extra labels —
 
 ### Caddy
 
-Caddy is the shortest reverse-proxy config OxiCloud supports — automatic HTTPS via Let's Encrypt is built in, `reverse_proxy` passes `X-Forwarded-*` and handles the WebSocket upgrade without any extra directives. The example below assumes both Caddy and OxiCloud run on the same host (bare-metal binary or systemd service); for a containerized Caddy next to a containerized OxiCloud, the shape is identical to Traefik above — a shared external network, `ports: !reset []` on OxiCloud, and the trust CIDR set to the Docker bridge pool.
+Caddy is the shortest reverse-proxy config Gen Drive supports — automatic HTTPS via Let's Encrypt is built in, `reverse_proxy` passes `X-Forwarded-*` and handles the WebSocket upgrade without any extra directives. The example below assumes both Caddy and Gen Drive run on the same host (bare-metal binary or systemd service); for a containerized Caddy next to a containerized Gen Drive, the shape is identical to Traefik above — a shared external network, `ports: !reset []` on Gen Drive, and the trust CIDR set to the Docker bridge pool.
 
 `/etc/caddy/Caddyfile`:
 
@@ -345,21 +345,21 @@ cloud.example.com {
 
 That is the entire proxy config. The three things that matter — TLS cert, `X-Forwarded-Proto`, WebSocket upgrade — are all defaults, and Caddy renews certs on its own.
 
-OxiCloud-side env (set in your `.env` or systemd unit):
+Gen Drive-side env (set in your `.env` or systemd unit):
 
 ```sh
 OXICLOUD_BASE_URL=https://cloud.example.com
 
-# Both services run on the host, so Caddy connects to OxiCloud via
+# Both services run on the host, so Caddy connects to Gen Drive via
 # loopback and the request's source address is 127.0.0.1.
 OXICLOUD_TRUST_PROXY_CIDR=127.0.0.0/8
 ```
 
-Then `systemctl reload caddy` (or `caddy run --config /etc/caddy/Caddyfile` out of a shell). On the first request to `cloud.example.com` Caddy fetches a certificate via the HTTP-01 challenge, serves OxiCloud over HTTPS, and renews on its own — no cert-resolver block, no `certbot` cron, no manual `nginx -s reload` on renewal.
+Then `systemctl reload caddy` (or `caddy run --config /etc/caddy/Caddyfile` out of a shell). On the first request to `cloud.example.com` Caddy fetches a certificate via the HTTP-01 challenge, serves Gen Drive over HTTPS, and renews on its own — no cert-resolver block, no `certbot` cron, no manual `nginx -s reload` on renewal.
 
 ### Serving under a subpath
 
-To serve OxiCloud under a URL prefix instead of a (sub)domain root — e.g.
+To serve Gen Drive under a URL prefix instead of a (sub)domain root — e.g.
 `https://example.com/oxicloud` — set `OXICLOUD_BASE_PATH=/oxicloud` and include
 the prefix in `OXICLOUD_BASE_URL` (`https://example.com/oxicloud`). That is the
 whole configuration: the prefix is a runtime setting, so the same binary and the
@@ -413,19 +413,19 @@ prefixed ones.
 
 ## Outbound TLS and Trust Store
 
-Every outbound TLS connection OxiCloud makes — to PostgreSQL, SMTP, OIDC providers, webhook endpoints, Azure Blob Storage, S3-compatible storage (AWS, MinIO, Backblaze B2, Cloudflare R2, Wasabi…), WOPI editor discovery (Collabora Online / OnlyOffice), and plugin-manifest HTTP fetches — validates certificates against the **operating system's native trust store**.
+Every outbound TLS connection Gen Drive makes — to PostgreSQL, SMTP, OIDC providers, webhook endpoints, Azure Blob Storage, S3-compatible storage (AWS, MinIO, Backblaze B2, Cloudflare R2, Wasabi…), WOPI editor discovery (Collabora Online / OnlyOffice), and plugin-manifest HTTP fetches — validates certificates against the **operating system's native trust store**.
 
-OxiCloud does not ship a bundled Mozilla root list. There is no OxiCloud-side CA configuration knob. The trust store is whatever the host OS says it is.
+Gen Drive does not ship a bundled Mozilla root list. There is no Gen Drive-side CA configuration knob. The trust store is whatever the host OS says it is.
 
 ### What this gives you
 
-- **Internal / corporate CAs work out of the box.** Add your CA to the OS trust store once, and OxiCloud trusts it for *every* outbound TLS surface — PG, SMTP, OIDC, webhooks, Azure, S3 — without any OxiCloud configuration change.
-- **CA distrust propagates automatically.** When a root CA gets compromised and the OS vendor ships a `ca-certificates` package update marking it distrusted, OxiCloud picks that up on the next process restart. No OxiCloud release required.
-- **One trust story across the whole stack.** The CAs trusted by your PG client, your `curl` test, and OxiCloud are the same set — fewer "it works in one place but not the other" mysteries.
+- **Internal / corporate CAs work out of the box.** Add your CA to the OS trust store once, and Gen Drive trusts it for *every* outbound TLS surface — PG, SMTP, OIDC, webhooks, Azure, S3 — without any Gen Drive configuration change.
+- **CA distrust propagates automatically.** When a root CA gets compromised and the OS vendor ships a `ca-certificates` package update marking it distrusted, Gen Drive picks that up on the next process restart. No Gen Drive release required.
+- **One trust story across the whole stack.** The CAs trusted by your PG client, your `curl` test, and Gen Drive are the same set — fewer "it works in one place but not the other" mysteries.
 
 ### Post-quantum key exchange
 
-HTTPS clients (OIDC, webhooks, WOPI discovery, Azure, S3, plugin HTTP) and SMTP offer the hybrid group `X25519MLKEM768` first, so OxiCloud can reach an identity provider or proxy that requires it. Servers without it still negotiate X25519 or P-256; there is nothing to configure. PostgreSQL connections use classical key exchange only.
+HTTPS clients (OIDC, webhooks, WOPI discovery, Azure, S3, plugin HTTP) and SMTP offer the hybrid group `X25519MLKEM768` first, so Gen Drive can reach an identity provider or proxy that requires it. Servers without it still negotiate X25519 or P-256; there is nothing to configure. PostgreSQL connections use classical key exchange only.
 
 ### Adding an internal CA — by deployment shape
 
@@ -435,7 +435,7 @@ The CA file must be **PEM-encoded** (base64 between `-----BEGIN CERTIFICATE-----
 openssl x509 -inform der -in root.der -out root.crt
 ```
 
-Pick the recipe that matches how you run OxiCloud.
+Pick the recipe that matches how you run Gen Drive.
 
 #### Linux host (bare-metal binary or systemd service)
 
@@ -449,14 +449,14 @@ sudo update-ca-certificates
 sudo cp my-internal-root.pem /etc/pki/ca-trust/source/anchors/
 sudo update-ca-trust
 
-# Restart OxiCloud so the trust store is re-read on process start
+# Restart Gen Drive so the trust store is re-read on process start
 sudo systemctl restart oxicloud
 ```
 
 #### Docker (recommended — rebuild the image)
 
 ```dockerfile
-FROM atalayalabs/oxicloud:latest
+FROM ghcr.io/geniusdynamics/gen-drive:latest
 COPY my-internal-root.crt /usr/local/share/ca-certificates/
 RUN update-ca-certificates
 ```
@@ -480,7 +480,7 @@ cat /etc/ssl/certs/ca-certificates.crt my-internal-root.crt \
 # Mount it over the container's bundle
 docker run -d --name oxicloud \
   -v /etc/oxicloud/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro \
-  atalayalabs/oxicloud:latest
+  ghcr.io/geniusdynamics/gen-drive:latest
 ```
 
 No custom image build. Trade-off: regenerate the bundle whenever the host's `ca-certificates` package updates — otherwise you lose Mozilla distrust propagation.
@@ -490,7 +490,7 @@ No custom image build. Trade-off: regenerate the bundle whenever the host's `ca-
 ```yaml
 services:
   oxicloud:
-    image: atalayalabs/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     volumes:
       - /etc/oxicloud/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
     # …rest of the service config
@@ -515,13 +515,13 @@ extraVolumeMounts:
 
 ### Minimal / distroless deployments
 
-OxiCloud's binary expects a populated OS trust store. If you deploy on a minimal base image that does not include CA certificates (scratch, distroless, some Alpine variants), outbound TLS fails with `certificate verify failed, no issuer certificate`. The fix is a one-line package install:
+Gen Drive's binary expects a populated OS trust store. If you deploy on a minimal base image that does not include CA certificates (scratch, distroless, some Alpine variants), outbound TLS fails with `certificate verify failed, no issuer certificate`. The fix is a one-line package install:
 
 - **Alpine** / Alpine-based Docker image: `apk add --no-cache ca-certificates`
 - **Debian slim / distroless-cc**: already includes `ca-certificates`
 - **scratch**: copy `/etc/ssl/certs/ca-certificates.crt` from a builder stage, or switch to `distroless-cc`
 
-The official OxiCloud Docker image already installs `ca-certificates` — no action needed if you use it as a base.
+The official Gen Drive Docker image already installs `ca-certificates` — no action needed if you use it as a base.
 
 ### Verifying your CA is trusted
 
@@ -531,11 +531,11 @@ The simplest smoke test is PG with full certificate verification. Point `OXICLOU
 OXICLOUD_DB_CONNECTION_STRING=postgres://user:pass@internal-pg.corp.lan:5432/oxicloud?sslmode=verify-full
 ```
 
-Then start OxiCloud:
+Then start Gen Drive:
 
 - **Clean startup** → trust store sees your CA. Done.
-- **`certificate verify failed, unable to get local issuer certificate`** → the CA isn't where OxiCloud is looking. Re-check: PEM format, correct trust-store directory for the distribution, refresh command ran successfully, container restarted after the cert was installed.
-- **`certificate verify failed, Hostname mismatch`** → trust store is fine; your cert's `subjectAltName` doesn't match the hostname in the connection string. OxiCloud trust is working — fix the cert.
+- **`certificate verify failed, unable to get local issuer certificate`** → the CA isn't where Gen Drive is looking. Re-check: PEM format, correct trust-store directory for the distribution, refresh command ran successfully, container restarted after the cert was installed.
+- **`certificate verify failed, Hostname mismatch`** → trust store is fine; your cert's `subjectAltName` doesn't match the hostname in the connection string. Gen Drive trust is working — fix the cert.
 
 The same recipe works for every other outbound surface. Replace the PG URL with any of these to verify the matching surface against your internal CA:
 
@@ -548,7 +548,7 @@ The same recipe works for every other outbound surface. Replace the PG URL with 
 | **Webhooks** | `OXICLOUD_WEBHOOK_URL` |
 | **WOPI (Collabora / OnlyOffice)** | `OXICLOUD_WOPI_DISCOVERY_URL` |
 
-If one surface works and another fails against the same internal CA, the gap is not OxiCloud's trust story — all eight surfaces share the OS trust store at runtime. Look at the cert chain for the failing endpoint specifically (`openssl s_client -connect host:port -showcerts`).
+If one surface works and another fails against the same internal CA, the gap is not Gen Drive's trust story — all eight surfaces share the OS trust store at runtime. Look at the cert chain for the failing endpoint specifically (`openssl s_client -connect host:port -showcerts`).
 
 ## Feature Dependency Matrix
 
@@ -571,7 +571,7 @@ If one surface works and another fails against the same internal CA, the gap is 
 ## IP geolocation database
 
 Resolving a session address to a country needs a MaxMind-format `.mmdb` that
-**you supply** — OxiCloud ships none and downloads none at boot. The feature
+**you supply** — Gen Drive ships none and downloads none at boot. The feature
 is off until `OXICLOUD_GEOIP_DATABASE_PATH` is set.
 
 ### Why it is not in the image

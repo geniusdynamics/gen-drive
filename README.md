@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/oxicloud-logo.png" alt="OxiCloud logo" width="360" />
+  <img src="docs/public/logo.svg" alt="Gen Drive logo" width="360" />
 </p>
 
 <p align="center">
@@ -7,13 +7,13 @@
 </p>
 
 <p align="center">
-  <a href="https://AtalayaLabs.github.io/OxiCloud/">Documentation</a>
+  <a href="https://geniusdynamics.github.io/gen-drive/">Documentation</a>
   ·
   <a href="#quick-start">Quick Start</a>
   ·
-  <a href="https://github.com/AtalayaLabs/OxiCloud/stargazers">Star OxiCloud</a>
+  <a href="https://github.com/geniusdynamics/gen-drive/stargazers">Star Gen Drive</a>
   ·
-  <a href="https://github.com/AtalayaLabs/OxiCloud/issues/new?template=feature_request.md">Request a Feature</a>
+  <a href="https://github.com/geniusdynamics/gen-drive/issues/new?template=feature_request.md">Request a Feature</a>
   ·
   <a href="#supported-clients">Supported Clients</a>
   ·
@@ -21,24 +21,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AtalayaLabs/OxiCloud/releases"><img src="https://img.shields.io/github/release/AtalayaLabs/OxiCloud.svg?style=for-the-badge" alt="Latest release" /></a>
-  <a href="https://github.com/AtalayaLabs/OxiCloud/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/AtalayaLabs/OxiCloud/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI" /></a>
-  <a href="https://github.com/AtalayaLabs/OxiCloud/stargazers"><img src="https://img.shields.io/github/stars/AtalayaLabs/OxiCloud?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
-  <a href="https://hub.docker.com/r/AtalayaLabs/oxicloud"><img src="https://img.shields.io/docker/image-size/AtalayaLabs/oxicloud?style=for-the-badge&logo=docker" alt="Docker image size" /></a>
+  <a href="https://github.com/geniusdynamics/gen-drive/releases"><img src="https://img.shields.io/github/release/geniusdynamics/gen-drive.svg?style=for-the-badge" alt="Latest release" /></a>
+  <a href="https://github.com/geniusdynamics/gen-drive/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/geniusdynamics/gen-drive/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI" /></a>
+  <a href="https://github.com/geniusdynamics/gen-drive/stargazers"><img src="https://img.shields.io/github/stars/geniusdynamics/gen-drive?style=for-the-badge&logo=github" alt="GitHub stars" /></a>
+  <a href="https://github.com/geniusdynamics/gen-drive/pkgs/container/gen-drive"><img src="https://img.shields.io/badge/Container-ghcr.io%2Fgeniusdynamics%2Fgen--drive-2496ED?style=for-the-badge&logo=github" alt="Container image" /></a>
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.93%2B-orange?style=for-the-badge&logo=rust" alt="Rust 1.93+" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  If OxiCloud saves you setup time, RAM, or complexity, <a href="https://github.com/AtalayaLabs/OxiCloud/stargazers">give it a star</a>.
-  If something is missing, <a href="https://github.com/AtalayaLabs/OxiCloud/issues/new?template=feature_request.md">ask for a feature</a> or <a href="https://github.com/AtalayaLabs/OxiCloud/issues/new?template=documentation_request.md">request a docs improvement</a>.
+  If Gen Drive saves you setup time, RAM, or complexity, <a href="https://github.com/geniusdynamics/gen-drive/stargazers">give it a star</a>.
+  If something is missing, <a href="https://github.com/geniusdynamics/gen-drive/issues/new?template=feature_request.md">ask for a feature</a> or <a href="https://github.com/geniusdynamics/gen-drive/issues/new?template=documentation_request.md">request a docs improvement</a>.
 </p>
 
-![OxiCloud dashboard](<images/Captura de pantalla 2026-05-28 a las 22.35.08.png>)
+## Why People Try Gen Drive
 
-## Why People Try OxiCloud
-
-OxiCloud is aimed at self-hosters, home labs, and small teams who want the useful parts of a cloud suite without the operational drag of a traditional PHP stack.
+Gen Drive is aimed at self-hosters, home labs, and small teams who want the useful parts of a cloud suite without the operational drag of a traditional PHP stack.
 
 What pulls people in:
 
@@ -48,7 +46,7 @@ What pulls people in:
 - Better interoperability: native desktop and mobile clients work without custom sync tooling for basic access
 - Lower deployment friction: Docker Compose, environment-based configuration, Helm chart, and Nix module
 
-> OxiCloud is not trying to mirror the full plugin ecosystem of Nextcloud. It is designed for a smaller stack, fast startup, and standards-based interoperability.
+> Gen Drive is not trying to mirror the full plugin ecosystem of Nextcloud. It is designed for a smaller stack, fast startup, and standards-based interoperability.
 
 ## Quick Start
 
@@ -57,11 +55,11 @@ What pulls people in:
 Requires Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/AtalayaLabs/OxiCloud.git
-cd OxiCloud
+git clone https://github.com/geniusdynamics/gen-drive.git
+cd gen-drive
 cp example.env .env
 
-# If users will access OxiCloud through a domain or reverse proxy,
+# If users will access Gen Drive through a domain or reverse proxy,
 # set OXICLOUD_BASE_URL in .env before the first login.
 docker compose up -d
 ```
@@ -83,8 +81,8 @@ the download / verify / systemd walkthrough.
 Requires Rust 1.93+ and PostgreSQL.
 
 ```bash
-git clone https://github.com/AtalayaLabs/OxiCloud.git
-cd OxiCloud
+git clone https://github.com/geniusdynamics/gen-drive.git
+cd gen-drive
 cp example.env .env
 
 # If PostgreSQL runs on your host instead of Docker, update both
@@ -93,11 +91,6 @@ cargo run
 ```
 
 Deployment details: [deployment guide](docs/config/deployment.md) · [example.env](example.env)
-
-## One-Click Deploy
-
-<a href="https://repocloud.io/details/OxiCloud/"><img src="https://d16t0pc4846x52.cloudfront.net/deploylobe.svg" alt="Deploy on RepoCloud" height="42"></a>
-<a href="https://railway.com/deploy/oxicloud"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="42"></a>
 
 ## What You Get
 
@@ -112,7 +105,7 @@ Deployment details: [deployment guide](docs/config/deployment.md) · [example.en
 
 ## Supported Clients
 
-OxiCloud uses standard DAV protocols, so it works with native clients instead of requiring a custom sync stack for basic access.
+Gen Drive uses standard DAV protocols, so it works with native clients instead of requiring a custom sync stack for basic access.
 
 | Use case | URL |
 | --- | --- |
@@ -128,12 +121,13 @@ Common clients that work well:
 - Thunderbird
 - Apple Calendar and Contacts
 - DAVx5 on Android
+- [Gen Drive Desktop](https://github.com/geniusdynamics/gen-drive-desktop)
 
 Client setup guides: [DAV client setup](docs/guide/dav-client-setup.md) · [WebDAV guide](docs/guide/webdav.md) · [CalDAV & CardDAV guide](docs/guide/caldav-carddav.md)
 
 ## Project Status
 
-OxiCloud is actively developed and already covers the core self-hosted cloud workflow.
+Gen Drive is actively developed and already covers the core self-hosted cloud workflow.
 
 | Capability | Status | Notes |
 | --- | --- | --- |
@@ -143,35 +137,35 @@ OxiCloud is actively developed and already covers the core self-hosted cloud wor
 | OIDC / SSO | Ready | Documentation and config examples included |
 | WOPI office editing | Ready | Works with Collabora or OnlyOffice |
 | DAVx5 Android support | Partial | File sync works well; calendar and contact behavior is still being refined |
-| Desktop sync client | Planned | Not yet available |
-| Mobile apps | Planned | Not yet available |
+| Desktop client | Available | Native Flutter client for macOS, Linux, and Windows — [Gen Drive Desktop](https://github.com/geniusdynamics/gen-drive-desktop) |
+| Mobile apps | Planned | Native mobile support in the desktop client codebase |
 | End-to-end encryption | Planned | Roadmap item |
 
 Roadmap: [TODO-LIST.md](TODO-LIST.md)
 
 ## Testing & Quality
 
-OxiCloud ships with **more than 4,500 automated tests** that run on every change. They cover every layer of the stack — Rust unit and integration tests, frontend unit tests, API wire tests, end-to-end browser flows, and WebDAV compliance.
+Gen Drive ships with **more than 4,500 automated tests** that run on every change. They cover every layer of the stack — Rust unit and integration tests, frontend unit tests, API wire tests, end-to-end browser flows, and WebDAV compliance.
 
 **One guiding principle**: every issue a user reports lands with a test once it is fixed. A bug that reached production is proof the test suite missed something; the pin for it ships in the same patch as the fix, in the lowest layer that would have caught it. The test is the deliverable, not the diagnosis.
 
 For the per-layer breakdown, see the [guide overview](docs/guide/index.md#testing).
 
-## Help Shape OxiCloud
+## Help Shape Gen Drive
 
-If you want OxiCloud to get better faster, use the repo like a product feedback loop, not just a code dump.
+If you want Gen Drive to get better faster, use the repo like a product feedback loop, not just a code dump.
 
-- Give it a star if you want more people to discover the project: [Star OxiCloud](https://github.com/AtalayaLabs/OxiCloud/stargazers)
-- Propose missing functionality: [feature request](https://github.com/AtalayaLabs/OxiCloud/issues/new?template=feature_request.md)
-- Point out confusing onboarding or weak docs: [documentation request](https://github.com/AtalayaLabs/OxiCloud/issues/new?template=documentation_request.md)
-- Report breakage or regressions: [bug report](https://github.com/AtalayaLabs/OxiCloud/issues/new?template=bug_report.md)
+- Give it a star if you want more people to discover the project: [Star Gen Drive](https://github.com/geniusdynamics/gen-drive/stargazers)
+- Propose missing functionality: [feature request](https://github.com/geniusdynamics/gen-drive/issues/new?template=feature_request.md)
+- Point out confusing onboarding or weak docs: [documentation request](https://github.com/geniusdynamics/gen-drive/issues/new?template=documentation_request.md)
+- Report breakage or regressions: [bug report](https://github.com/geniusdynamics/gen-drive/issues/new?template=bug_report.md)
 - Build it with us: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 The best feature ideas usually come from real deployment pain. If you hit friction, open an issue and describe the workflow you want.
 
 ## Architecture and Deployment
 
-OxiCloud follows a clean, hexagonal architecture so protocol handlers, business logic, and infrastructure stay separated.
+Gen Drive follows a clean, hexagonal architecture so protocol handlers, business logic, and infrastructure stay separated.
 
 - Backend: Rust + Axum
 - Database: PostgreSQL
@@ -195,7 +189,7 @@ Integration docs: [OIDC setup](docs/config/oidc.md) · [OIDC architecture](docs/
 
 ## Documentation
 
-- Docs site: [AtalayaLabs.github.io/OxiCloud](https://AtalayaLabs.github.io/OxiCloud/)
+- Docs site: [geniusdynamics.github.io/gen-drive](https://geniusdynamics.github.io/gen-drive/)
 - Deployment: [docs/config/deployment.md](docs/config/deployment.md)
 - Batch operations: [docs/guide/batch-operations.md](docs/guide/batch-operations.md)
 - Search: [docs/guide/search.md](docs/guide/search.md)
@@ -212,7 +206,7 @@ cargo test --workspace
 
 ## AI-Assisted Development
 
-OxiCloud is **co-developed with large language models**. The project treats them as a productivity tool, not an authority: anything that touches **architecture, security, data integrity, or performance** is strictly challenged against first principles — reviewed against the hexagonal boundaries, measured against the 10k-user scale target, benchmarked where it matters, and often rewritten — before it lands. Code suggestions pass the same bar as any human contribution: tests, linters, benchmarks, and reviewer scrutiny.
+Gen Drive is **co-developed with large language models**. The project treats them as a productivity tool, not an authority: anything that touches **architecture, security, data integrity, or performance** is strictly challenged against first principles — reviewed against the hexagonal boundaries, measured against the 10k-user scale target, benchmarked where it matters, and often rewritten — before it lands. Code suggestions pass the same bar as any human contribution: tests, linters, benchmarks, and reviewer scrutiny.
 
 The regression discipline from the [Testing & Quality](#testing--quality) section applies without exception here: an LLM-authored change that introduces a bug ships its own test the moment the bug is caught, in the same patch as the fix.
 
@@ -222,30 +216,8 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before openin
 
 If you are not ready to code yet, starring the project and opening a precise feature request is still a meaningful contribution.
 
-<div align="center">
-
-## Contributors
-
-OxiCloud is a community-driven project, and we appreciate all contributions. Check out the [Contributors](https://github.com/AtalayaLabs/OxiCloud/graphs/contributors) page to see the amazing people who have helped make OxiCloud better.
-
-<a href="https://github.com/AtalayaLabs/OxiCloud/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AtalayaLabs/OxiCloud" alt="Contributors" />
-</a>
-
-## Star History
-
-<a href="https://star-history.dera.page/#AtalayaLabs/OxiCloud&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=AtalayaLabs/OxiCloud&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=AtalayaLabs/OxiCloud&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=AtalayaLabs/OxiCloud&type=Date" />
- </picture>
-</a>
-
 ## License
 
 [MIT](https://opensource.org/licenses/MIT). See [LICENSE](LICENSE).
 
-**OxiCloud** is a trademark of the OxiCloud project. All other trademarks are the property of their respective owners.
-
-</div>
+**Gen Drive** is a project of Genius Dynamics. All other trademarks are the property of their respective owners.

@@ -1,6 +1,6 @@
 # Storage Quotas
 
-OxiCloud supports per-user storage quotas to limit disk usage.
+Gen Drive supports per-user storage quotas to limit disk usage.
 
 ## Enabling Quotas
 

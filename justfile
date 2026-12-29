@@ -777,7 +777,7 @@ test-bundle:
 
 # CalDAV client-driven conformance suite.
 #
-# Drives OxiCloud through the maintained `python-caldav` client library
+# Drives Gen Drive through the maintained `python-caldav` client library
 # — the same VObject/RFC 5545 stack Thunderbird / DAVx⁵ / Gnome Calendar
 # use. Complements Hurl coverage (which exercises raw HTTP) by proving
 # a real client can round-trip recurring events, per-instance overrides
@@ -806,14 +806,14 @@ test-caldav:
 
 # Sync-convergence suite: the real Nextcloud desktop sync engine
 # (`nextcloudcmd`, pinned Docker image built from tests/nextcloudcmd/
-# Dockerfile) syncs against OxiCloud while files change on both sides;
+# Dockerfile) syncs against Gen Drive while files change on both sides;
 # local and server trees must end byte-identical. Same fresh-binary rule
 # as test-caldav. Extra args go to pytest, e.g. `just test-nextcloudcmd -k churn`.
 test-nextcloudcmd *ARGS:
     cargo build --features dev --bin oxicloud
     ./tests/nextcloudcmd/run.sh {{ARGS}}
 
-# Manual, human-run: launches OxiCloud with OIDC as the ONLY login method
+# Manual, human-run: launches Gen Drive with OIDC as the ONLY login method
 # (fake IdP on :1081, server on :8090) and waits for you to eyeball the
 # /login auto-redirect in a real browser. Not part of `just test-api` —
 # there's no automated assertion here, it's a visual check. Ctrl-C to stop.
@@ -875,7 +875,7 @@ fe-test: gen-fe-api
 
 # ─────────────────────────── Docs (VitePress) ───────────────────────────
 #
-# The public-facing site at https://diocrafts.github.io/OxiCloud/,
+# The public-facing site at https://geniusdynamics.github.io/gen-drive/,
 # built from `docs/`. Sibling to the frontend recipes above.
 #
 # The `docs-*` recipes depend on both `openapi` and `asyncapi` so the

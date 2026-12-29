@@ -2,7 +2,7 @@
 
 ## Context
 
-Users have asked for a way to run OxiCloud without Docker — a plain
+Users have asked for a way to run Gen Drive without Docker — a plain
 binary. Today `release.yml` only creates a GitHub Release with notes;
 no binary is attached. The Docker workflow (`docker-publish.yml`) ships
 multi-arch images, but that's a separate audience.
@@ -470,9 +470,9 @@ without the container gymnastics.
    errors on older distros. One binary works everywhere.
 4. **Simpler install docs.** "Download this file, run it" without
    a "which glibc do you have?" branch.
-5. **Marginal perf hit is invisible under I/O-bound OxiCloud workloads.**
+5. **Marginal perf hit is invisible under I/O-bound Gen Drive workloads.**
    Musl's `malloc` and DNS resolver quirks matter for allocation-heavy
-   / DNS-heavy servers; OxiCloud is neither.
+   / DNS-heavy servers; Gen Drive is neither.
 
 **External runtime dependencies** — complete list. Codebase audit
 2026-08-27 confirmed `ffmpeg` is the ONLY `Command::new` invocation
@@ -513,7 +513,7 @@ per-distro-per-version story with per-extension setup.
 testing story on Windows are all extra work.
 
 **Pi 2 / 32-bit ARM (`armv7-unknown-linux-gnueabihf`) excluded** —
-1 GB RAM is below OxiCloud's practical floor even with face indexing
+1 GB RAM is below Gen Drive's practical floor even with face indexing
 disabled.
 
 **Building strategy for Linux musl targets** — run the compilation
@@ -676,7 +676,7 @@ unique and immutable, so a superseded release build has nothing to
 cancel.
 
 Publish gate: same fork-friendly pattern as `docker-publish.yml` —
-`if: github.repository == 'AtalayaLabs/OxiCloud' ||
+`if: github.repository == 'geniusdynamics/gen-drive' ||
 vars.ENABLE_BINARY_RELEASE == 'true'`. Prevents forks from
 auto-attaching binaries to their own tag pushes.
 

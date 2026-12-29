@@ -1,6 +1,6 @@
 # TOML configuration file
 
-OxiCloud is configured through `OXICLOUD_*` environment variables ([env.md](./env.md)). A TOML file is a second way to supply the same settings, for operators who would rather keep one annotated, structured, version-controlled file than a flat list of exports.
+Gen Drive is configured through `OXICLOUD_*` environment variables ([env.md](./env.md)). A TOML file is a second way to supply the same settings, for operators who would rather keep one annotated, structured, version-controlled file than a flat list of exports.
 
 ```bash
 oxicloud --config /etc/oxicloud/oxicloud.toml

@@ -768,7 +768,7 @@ So the terminal page stops being a dead end. Today it says the equivalent of
 ```
 Your client is connected.
 
-[Continue to OxiCloud]        [Sign out of this browser]
+[Continue to Gen Drive]        [Sign out of this browser]
 ```
 
 **Both affordances, deliberately.** Pairing previously left NO session
@@ -941,7 +941,7 @@ behind the one-click grant the next subsection describes. It is not merely
 that the OIDC path skipped a prompt — it never established a browser
 session at all, and minted the credential itself. Collapsing it into the
 ordinary `WebLogin` result fixed both halves and is what makes the success
-page's "Continue to OxiCloud" possible under SSO.
+page's "Continue to Gen Drive" possible under SSO.
 
 **`prepare_oidc_authorize_for_nextcloud` was a 28-line copy** of
 `prepare_oidc_authorize` differing only by passing `Some(token)` instead of

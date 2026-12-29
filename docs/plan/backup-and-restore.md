@@ -19,7 +19,7 @@ Two use cases drove this design and both are first-class:
 
 1. **Operator disaster recovery** — take a backup, keep several, restore one.
 2. **CI regression fixtures** — upload a small set of documents, back it up,
-   commit the bundle, and use it to prove that an OxiCloud upgrade does not
+   commit the bundle, and use it to prove that an Gen Drive upgrade does not
    alter or break previously stored data. *Are old documents still readable?*
 
 The second is the more valuable of the two, for a reason that is easy to miss:

@@ -2,7 +2,7 @@
 
 ## Context
 
-Today OxiCloud has a single storage backend, configured via a flat set of env
+Today Gen Drive has a single storage backend, configured via a flat set of env
 vars (`OXICLOUD_STORAGE_BACKEND`, `OXICLOUD_S3_*`, `OXICLOUD_STORAGE_ENCRYPTION_KEY`,
 …). The admin panel has a second, parallel storage-config surface backed by
 `admin_settings.storage.*` rows, used by the migration tool to pick a target.

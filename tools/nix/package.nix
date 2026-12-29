@@ -78,7 +78,7 @@ pkgs.rustPlatform.buildRustPackage rec {
 
   meta = with pkgs.lib; {
     description = "Lightweight Rust-powered self-hosted cloud (Nextcloud alternative)";
-    homepage = "https://github.com/DioCrafts/OxiCloud";
+    homepage = "https://github.com/geniusdynamics/gen-drive";
     license = licenses.mit;
     platforms = platforms.linux;
   };

@@ -53,7 +53,7 @@ spec:
                   number: {{ .Values.wopi.collabora.service.port }}
           {{- end }}
 
-          # Default Catch-All: Route everything else to OxiCloud
+          # Default Catch-All: Route everything else to Gen Drive
           - path: /
             pathType: Prefix
             backend:

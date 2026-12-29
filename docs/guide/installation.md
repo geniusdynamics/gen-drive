@@ -3,8 +3,8 @@
 ## Docker (recommended)
 
 ```bash
-git clone https://github.com/DioCrafts/OxiCloud.git
-cd OxiCloud
+git clone https://github.com/geniusdynamics/gen-drive.git
+cd Gen Drive
 cp example.env .env
 docker compose up -d
 ```
@@ -32,7 +32,7 @@ services:
       retries: 5
 
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -56,8 +56,8 @@ volumes:
 Requires **Rust 1.93+** and **PostgreSQL 13+**.
 
 ```bash
-git clone https://github.com/DioCrafts/OxiCloud.git
-cd OxiCloud
+git clone https://github.com/geniusdynamics/gen-drive.git
+cd Gen Drive
 cp example.env .env
 
 # Edit .env and set OXICLOUD_DB_CONNECTION_STRING for runtime
@@ -67,7 +67,7 @@ cargo build --release
 cargo run --release
 ```
 
-`OXICLOUD_DB_CONNECTION_STRING` is the runtime setting read by OxiCloud. `DATABASE_URL` is only needed for SQLx build-time checks.
+`OXICLOUD_DB_CONNECTION_STRING` is the runtime setting read by Gen Drive. `DATABASE_URL` is only needed for SQLx build-time checks.
 
 ## Kubernetes (Helm)
 * Please note the and external postgresql is required (for instance, create it with cncf postgreqsl operator), More information [HERE](https://cloudnative-pg.io/)

@@ -1,6 +1,6 @@
-# OxiCloud TODO List
+# Gen Drive TODO List
 
-This document contains the task list for the development of OxiCloud, a minimalist and efficient cloud storage system similar to NextCloud but optimized for performance.
+This document contains the task list for the development of Gen Drive, a minimalist and efficient cloud storage system similar to NextCloud but optimized for performance.
 
 ## Phase 1: Basic File Functionalities
 
@@ -416,8 +416,8 @@ This document contains the task list for the development of OxiCloud, a minimali
   - [ ] Add configurable triggers
   - [ ] Implement retries and reliability
   - [ ] Develop delivery verification
-- [x] OIDC login (OxiCloud as OIDC client) — sign in via external IdP, OIDC back-channel logout (IdP → OxiCloud) with JTI replay protection, RP-initiated logout propagation (OxiCloud → IdP end_session_endpoint) so the upstream session dies with ours.
-- [ ] Implement OAuth for third parties (OxiCloud as authorization server)
+- [x] OIDC login (Gen Drive as OIDC client) — sign in via external IdP, OIDC back-channel logout (IdP → Gen Drive) with JTI replay protection, RP-initiated logout propagation (Gen Drive → IdP end_session_endpoint) so the upstream session dies with ours.
+- [ ] Implement OAuth for third parties (Gen Drive as authorization server)
   - [ ] Add standard authentication flows
   - [ ] Develop granular permission management
   - [ ] Implement access revocation

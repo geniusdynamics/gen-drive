@@ -43,7 +43,7 @@
   '';
 in {
   options.services.oxicloud = {
-    enable = lib.mkEnableOption "OxiCloud";
+    enable = lib.mkEnableOption "Gen Drive";
 
     envFile = lib.mkOption {
       type = lib.types.path;
@@ -54,7 +54,7 @@ in {
     dataDir = lib.mkOption {
       type = lib.types.path;
       default = "/var/lib/oxicloud";
-      description = "Directory for OxiCloud data";
+      description = "Directory for Gen Drive data";
     };
 
     storagePath = lib.mkOption {
@@ -285,19 +285,19 @@ in {
     user = lib.mkOption {
       type = lib.types.str;
       default = "oxicloud";
-      description = "User to run OxiCloud service";
+      description = "User to run Gen Drive service";
     };
 
     group = lib.mkOption {
       type = lib.types.str;
       default = "services";
-      description = "Group to run OxiCloud service";
+      description = "Group to run Gen Drive service";
     };
   };
 
   config = lib.mkIf cfg.enable {
     systemd.services.oxicloud-env = {
-      description = "Prepare OxiCloud environment file";
+      description = "Prepare Gen Drive environment file";
 
       wantedBy = ["multi-user.target"];
       before = ["oxicloud.service"];
@@ -335,7 +335,7 @@ in {
       oxicloud = {
         isSystemUser = true;
         group = cfg.group;
-        description = "OxiCloud service user";
+        description = "Gen Drive service user";
       };
     };
 
@@ -344,7 +344,7 @@ in {
     };
 
     systemd.services.oxicloud = {
-      description = "OxiCloud server";
+      description = "Gen Drive server";
       after = ["network.target" "postgresql.service" "oxicloud-env.service"];
       wantedBy = ["multi-user.target"];
 

@@ -1,14 +1,14 @@
 ---
-title: Compare OxiCloud vs Google Drive, Dropbox, OneDrive
-description: Feature-by-feature comparison of OxiCloud's current implementation against Google Drive / Workspace, Dropbox / Business, and OneDrive / Microsoft 365 — where OxiCloud is competitive, where it deliberately differs, and where features are intentionally out of scope.
+title: Compare Gen Drive vs Google Drive, Dropbox, OneDrive
+description: Feature-by-feature comparison of Gen Drive's current implementation against Google Drive / Workspace, Dropbox / Business, and OneDrive / Microsoft 365 — where Gen Drive is competitive, where it deliberately differs, and where features are intentionally out of scope.
 ---
 
-# OxiCloud feature coverage vs Google Drive, Dropbox, OneDrive
+# Gen Drive feature coverage vs Google Drive, Dropbox, OneDrive
 
-This document compares OxiCloud's **current implementation** against the equivalent
+This document compares Gen Drive's **current implementation** against the equivalent
 features in Google Drive / Workspace, Dropbox / Business, and OneDrive / Microsoft 365.
 
-It is intended as a scoping reference — it identifies where OxiCloud is
+It is intended as a scoping reference — it identifies where Gen Drive is
 competitive, where it deliberately differs, and where features are intentionally
 out of scope.
 
@@ -16,7 +16,7 @@ _Last update: 2026-09-25_
 
 ## Headline
 
-OxiCloud matches the **core authorization primitives** of all three majors (user +
+Gen Drive matches the **core authorization primitives** of all three majors (user +
 group + link sharing, nested groups, expiring grants, audit trail, external
 invitees) plus **real-time collaborative editing** for text / markdown / code,
 with several structural advantages they don't have — **open protocol interop**
@@ -29,7 +29,7 @@ labels, watermarking) and **multi-tenant organizational structure** (OUs,
 conditional access, domain trust) that distinguishes Google Workspace /
 Microsoft 365 / Dropbox Business from their consumer tiers.
 
-Honest framing: **OxiCloud is competitive with consumer-tier Google Drive /
+Honest framing: **Gen Drive is competitive with consumer-tier Google Drive /
 Dropbox / OneDrive, and partially competitive with their entry-level Business
 tiers.** It does not try to be Workspace Enterprise.
 
@@ -37,14 +37,14 @@ tiers.** It does not try to be Workspace Enterprise.
 
 Legend: ✅ shipped · 🟡 partial · ❌ not implemented · 🔮 future-friendly (door kept open)
 
-| Capability | OxiCloud | Google Drive / Workspace | Dropbox / Business | OneDrive / M365 |
+| Capability | Gen Drive | Google Drive / Workspace | Dropbox / Business | OneDrive / M365 |
 |---|---|---|---|---|
 | **Authentication** | | | | |
 | Password login | ✅ | ✅ | ✅ | ✅ |
 | OPAQUE PAKE (RFC 9807) — server never sees the plaintext password | ✅ | ❌ | ❌ | ❌ |
 | DPoP session binding (RFC 9449) — non-extractable browser P-256 key, stolen cookies alone are useless | ✅ | ❌ | ❌ | ❌ |
 | OIDC SSO (as client) | ✅ + back-channel logout + RP-initiated logout propagation | ✅ (Workspace + Cloud Identity) | ✅ (Business) | ✅ (Entra ID native) |
-| Self-issued OIDC (BYO IdP) — invitee brings their own IdP, OxiCloud accepts | 🔮 (design-aligned, not implemented) | ❌ | ❌ | ❌ |
+| Self-issued OIDC (BYO IdP) — invitee brings their own IdP, Gen Drive accepts | 🔮 (design-aligned, not implemented) | ❌ | ❌ | ❌ |
 | Email-challenge invitee login (magic link) | ✅ | ✅ | ✅ | ✅ (Entra B2B) |
 | 2FA / MFA enforcement | ❌ (deliberate — delegate to OIDC IdP instead of shipping a second MFA stack) | ✅ | ✅ | ✅ |
 | App passwords | ✅ | 🟡 (legacy) | ❌ | ✅ |
@@ -119,7 +119,7 @@ Legend: ✅ shipped · 🟡 partial · ❌ not implemented · 🔮 future-friend
 | Conditional Access (IP / device) | ❌ | ✅ (Workspace+) | 🟡 (Business+) | ✅ (Entra CA) |
 | CLI for low-level ops (rekey / migrate / OPAQUE reset) | ✅ (`oxicloud` subcommands) | n/a | n/a | n/a |
 | **Multi-tenant / org** | | | | |
-| Single OxiCloud instance per org | ✅ | n/a | n/a | n/a |
+| Single Gen Drive instance per org | ✅ | n/a | n/a | n/a |
 | Hosting many tenants in one binary | ❌ | ✅ | ✅ | ✅ |
 | Organizational Units / sub-admin | ❌ | ✅ | 🟡 (Teams) | ✅ |
 | Domain trust between orgs | ❌ | ✅ | 🟡 | ✅ |
@@ -133,7 +133,7 @@ Legend: ✅ shipped · 🟡 partial · ❌ not implemented · 🔮 future-friend
 | Open Cloud Mesh (OCM) — federated sharing between different cloud instances | 🔮 (design-aligned; not implemented yet) | ❌ | ❌ | ❌ |
 | Self-hostable open source | ✅ | ❌ | ❌ | ❌ |
 
-## Where OxiCloud differentiates (positively)
+## Where Gen Drive differentiates (positively)
 
 1. **Self-hostable + open protocols.** No public-cloud competitor offers this.
    For privacy-sensitive workloads (legal, medical, research, government) this
@@ -156,7 +156,7 @@ Legend: ✅ shipped · 🟡 partial · ❌ not implemented · 🔮 future-friend
 6. **Unified ReBAC across every domain object.** One coherent authorization
    model spans files, folders, drives, contacts, calendars, address books,
    music, and collab sessions. The majors have separate ACL systems per
-   product line; OxiCloud unifies them under a single grant model.
+   product line; Gen Drive unifies them under a single grant model.
 7. **Folder-tree inheritance done as a single SQL operator** (`ltree @>`)
    against a GiST index. One grant row covers an entire subtree, evaluated
    at check time in O(log N).
@@ -164,7 +164,7 @@ Legend: ✅ shipped · 🟡 partial · ❌ not implemented · 🔮 future-friend
    Dropbox (no nesting) and Google Groups (flat).
 9. **External mounts** — S3 / WebDAV / etc. providers appear as folders in
    the user's tree. Users see their existing cloud storage alongside
-   OxiCloud-native storage without leaving the app.
+   Gen Drive-native storage without leaving the app.
 10. **Anti-enumeration by construction.** Every AuthZ denial and every unknown
     resource returns the same wire shape. No side-channel for guessing which
     files exist.
@@ -182,13 +182,13 @@ Listed in rough priority of how often customers would ask:
 2. **Sensitivity labels / DLP** — enterprise-only, but customers in regulated
    industries will ask.
 3. **Comments / annotations on files** — Drive / Dropbox / OneDrive all have
-   this; OxiCloud doesn't.
+   this; Gen Drive doesn't.
 4. **Disable download / view-only restrictions** — a small but visible
    feature gap.
 5. **2FA enforcement policies for password-only users** — MFA for OIDC users
    is expected to come from the IdP (that's the preferred stance). What's
    missing today is an admin knob to require MFA for users who log in with
-   OxiCloud's local password (no IdP in the loop). Note: the
+   Gen Drive's local password (no IdP in the loop). Note: the
    password-authenticated part of the trust chain already uses OPAQUE +
    DPoP, so replay attacks are much harder than in a plain-cookie stack —
    but a second factor is still stronger than one.
@@ -205,14 +205,14 @@ Listed in rough priority of how often customers would ask:
 ## Where the design intentionally does it differently
 
 - **Group naming as RFC 5321 local-part.** Google does this (group emails)
-  but doesn't enforce uniqueness for sharing; the OxiCloud approach is more
+  but doesn't enforce uniqueness for sharing; the Gen Drive approach is more
   principled.
 - **External users live in the same `auth.users` table with a flag,** not in
   a parallel B2B-guests table (Microsoft's choice). Simpler reasoning, no
   dual-identity migration on upgrade.
 - **CardDAV contact groups stay separate from ACL subject groups.** Microsoft
   has historically conflated security groups and distribution lists;
-  OxiCloud's explicit split (content vs policy) is cleaner.
+  Gen Drive's explicit split (content vs policy) is cleaner.
 - **No "Everyone including external" virtual subject.** Only `Internal` is
   predefined. External users are reached explicitly per-grant, not via a
   catch-all. This avoids accidental over-sharing.
@@ -240,7 +240,7 @@ Listed in rough priority of how often customers would ask:
 
 ## Scope summary
 
-OxiCloud is a **complete consumer-and-small-team cloud** (matches Google Drive
+Gen Drive is a **complete consumer-and-small-team cloud** (matches Google Drive
 personal, Dropbox basic, OneDrive consumer) with **uniquely strong properties
 on open protocols, self-hosting, cryptographic session hygiene, and
 collaborative editing**.

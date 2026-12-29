@@ -269,7 +269,7 @@ the §3 cursor-integrity rule; 1-3 pin the item-level fields.
 
 ### Error envelope conformance
 
-Errors returned by `/api/photos/resources` match OxiCloud's standard
+Errors returned by `/api/photos/resources` match Gen Drive's standard
 error envelope with the `error_type` discriminator — same middleware,
 same `AppError::from()` chain the other `/resources` endpoints use.
 No surface-specific error shape. (The current `/api/photos` emits
@@ -387,7 +387,7 @@ Three concerns, each on its own already heavy, together conclusive:
    An SPA cache that keys off ETag inherits every gap in the ETag.
 
 2. **Collaborative editing + live folder sync amplify every gap.**
-   OxiCloud's product axis is collaboration (see AGENTS.md Purpose).
+   Gen Drive's product axis is collaboration (see AGENTS.md Purpose).
    `useFolderTopic` subscribes to the message bus and triggers a
    refetch on `FileCreated` / `FolderUpdated` / etc. events pushed by
    OTHER users' writes. With an SPA ETag cache in place:
@@ -602,7 +602,7 @@ across page reloads).
 ### Why not just use SvelteKit's data loader cache?
 
 SvelteKit's `invalidate()` / `invalidateAll()` operates on `+page.ts`
-`load` functions. OxiCloud's listings aren't loaded that way — they
+`load` functions. Gen Drive's listings aren't loaded that way — they
 fire from component code via `apiFetch`. Rewriting them as `load`
 functions is a much bigger refactor than this ~80-LoC wrapper, with
 no additional benefit for the specific case (listing endpoints with
@@ -697,7 +697,7 @@ Same PR that lands §1:
 ### Risk
 
 Any external script using `/api/photos` directly breaks. Mitigation:
-flag prominently in the changelog of the release carrying this. OxiCloud
+flag prominently in the changelog of the release carrying this. Gen Drive
 does not advertise this endpoint as part of a stable third-party API
 surface; the risk is "someone wrote a one-off script". Acceptable.
 
@@ -899,7 +899,7 @@ Server-side:
   the set of drive ids the caller can see. If the caller passes a
   `drive_id` that isn't in that set, treat the response as empty
   (`200 OK` with `items: []`) — same anti-enumeration shape as the
-  rest of OxiCloud: a visible drive filter returns rows; an
+  rest of Gen Drive: a visible drive filter returns rows; an
   invisible one returns the same empty response as a drive that
   simply has no photos. No 403, no 404, no "this drive exists but
   you can't see it" leak.
@@ -970,7 +970,7 @@ plumbing — both are WHERE predicates on the same LATERAL probe.
 
 ### Why
 
-OxiCloud already has three photo-adjacent indexers:
+Gen Drive already has three photo-adjacent indexers:
 
 1. **People** (`people_handler.rs::person_photos`) — face detection
    clusters photos by identified person. Today it has its own
@@ -1637,7 +1637,7 @@ roadmap once that policy is chosen.
    race collapses rapid same-second rename invalidations, and remote
    writes delivered via the message bus silently serve stale cached
    bodies when the subscriber's refetch returns 304) make an SPA
-   cache strictly worse than the browser cache for OxiCloud's
+   cache strictly worse than the browser cache for Gen Drive's
    collaboration-first product axis. See §2b for the full rationale.
    The server-contract hurl tests `resources_etag_contract.hurl` +
    `resources_etag_pagination.hurl` stay — they protect §2.

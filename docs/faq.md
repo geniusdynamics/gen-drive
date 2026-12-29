@@ -2,17 +2,17 @@
 
 ## General
 
-### What is OxiCloud?
+### What is Gen Drive?
 
-OxiCloud is a self-hosted cloud platform written in Rust. It provides file storage, calendar sync, contacts sync, and office editing from a single binary.
+Gen Drive is a self-hosted cloud platform written in Rust. It provides file storage, calendar sync, contacts sync, and office editing from a single binary.
 
 ### How does it compare to NextCloud?
 
-OxiCloud uses ~20× less RAM, produces a ~25× smaller Docker image, and starts in under 1 second. The trade-off is fewer plugins — OxiCloud builds everything into the core. See the [comparison table](/guide/#oxicloud-vs-nextcloud).
+Gen Drive uses ~20× less RAM, produces a ~25× smaller Docker image, and starts in under 1 second. The trade-off is fewer plugins — Gen Drive builds everything into the core. See the [comparison table](/guide/#gen-drive-vs-nextcloud).
 
 ### What hardware do I need?
 
-Minimum: 1 vCPU, 512 MB RAM, and a few GB of disk for PostgreSQL + file storage. OxiCloud runs comfortably on a Raspberry Pi 4.
+Minimum: 1 vCPU, 512 MB RAM, and a few GB of disk for PostgreSQL + file storage. Gen Drive runs comfortably on a Raspberry Pi 4.
 
 ---
 
@@ -41,7 +41,7 @@ docker compose up -d
 
 ### Can I sync files from my desktop?
 
-WebDAV is built-in. You can mount OxiCloud in Windows Explorer, macOS Finder, or Linux file managers. A dedicated desktop sync client is on the roadmap.
+WebDAV is built-in. You can mount Gen Drive in Windows Explorer, macOS Finder, or Linux file managers. A dedicated desktop sync client is on the roadmap.
 
 ### Does CalDAV/CardDAV work with my phone?
 
@@ -67,7 +67,7 @@ Not yet — it's on the roadmap. Files are stored unencrypted on the server (sta
 
 ### Uploads fail for large files
 
-OxiCloud automatically switches to chunked upload for files over 200 MB. If you're behind a reverse proxy, ensure it allows large request bodies:
+Gen Drive automatically switches to chunked upload for files over 200 MB. If you're behind a reverse proxy, ensure it allows large request bodies:
 
 ```nginx
 client_max_body_size 0;  # unlimited

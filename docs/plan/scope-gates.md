@@ -870,7 +870,7 @@ lookup.
 
 ### Wire format: namespaced, both delimiters
 
-OxiCloud resource scopes are **prefixed `oxicloud:`**:
+Gen Drive resource scopes are **prefixed `oxicloud:`**:
 
 ```
 oxicloud:files:rw oxicloud:calendar:ro
@@ -878,10 +878,10 @@ oxicloud:files:rw oxicloud:calendar:ro
 
 The prefix is not decoration. `POST /api/auth/device/authorize`
 implements RFC 8628, which inherits RFC 6749's `scope` parameter — so
-OxiCloud is **already an OAuth 2.0 authorization server** for that
+Gen Drive is **already an OAuth 2.0 authorization server** for that
 grant, and its scope values already live in the OAuth scope namespace.
 `openid`, `profile`, `email`, `address`, `phone` and `offline_access`
-are reserved there (OIDC Core §5.4), and OxiCloud already *requests*
+are reserved there (OIDC Core §5.4), and Gen Drive already *requests*
 `"openid profile email"` as an OIDC client (`config.oidc.scopes`).
 
 An unprefixed `profile` scope would therefore have collided head-on:
@@ -892,15 +892,15 @@ reject-unknown rule as: `openid` rejected, `email` rejected, `profile`
 **accepted with the wrong meaning**. A partial parse that silently
 mis-resolves the one token that matched is worse than a clean failure.
 
-Prefixing removes OxiCloud's vocabulary from the reserved space
+Prefixing removes Gen Drive's vocabulary from the reserved space
 permanently, so a mixed request stays unambiguous
 (`openid profile email oxicloud:files:rw`) and future OIDC evolution
 cannot collide with it. Accordingly the resource formerly called
 `profile` is **`account`** — unreserved even unprefixed, so the name is
 safe in logs, docs and UI copy where the prefix is dropped.
 
-A token without the `oxicloud:` prefix is not an OxiCloud resource and
-is **rejected**, until and unless OxiCloud becomes an OIDC provider and
+A token without the `oxicloud:` prefix is not an Gen Drive resource and
+is **rejected**, until and unless Gen Drive becomes an OIDC provider and
 a separate layer claims the standard names.
 
 **Delimiters: accept space AND comma.** RFC 6749 §3.3 specifies
@@ -928,7 +928,7 @@ never the raw token.
 **An omitted scope does NOT mean every scope.** That is the fail-open
 shape, and it is the bug this section exists to fix: scope ignored ⇒
 full access. RFC 6749 §3.3 requires an omitted `scope` to resolve to a
-*pre-defined* default or fail the request, and OxiCloud already has one
+*pre-defined* default or fail the request, and Gen Drive already has one
 — serde's `default_scopes()` supplies `webdav,caldav,carddav` when the
 field is absent, so today's documented behaviour is already a subset.
 
@@ -1721,7 +1721,7 @@ clear consumer, and `authn-pipeline.md` part A is where it lands.
 Recorded so the next reader does not treat the permit set as permanent
 architecture. The intent is that **app passwords disappear in favour of
 OIDC for interactive login and the device flow for everything else**,
-with OxiCloud's own client replacing the NextCloud one.
+with Gen Drive's own client replacing the NextCloud one.
 
 That makes the app-password CEILING a **deprecation instrument** rather
 than a permanent allowance: as each sync surface moves to the device
@@ -2508,7 +2508,7 @@ router.nest("/admin", admin_router.policy([Condition::role(MinRole::Admin)]))
 .route("/{id}", delete(remove))          // no policy: the safe default
 ```
 
-`get`/`post`/`put`/`delete`/`patch` are OxiCloud's (`policy_router.rs`),
+`get`/`post`/`put`/`delete`/`patch` are Gen Drive's (`policy_router.rs`),
 not axum's, because axum's return a `MethodRouter` that has forgotten its
 verb — so `.policy()` on one could only declare for the whole PATH.
 `.policy()` on a `MethodRouter` is therefore a COMPILE error. Not a

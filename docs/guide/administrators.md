@@ -1,6 +1,6 @@
 # Administrators & the owner
 
-Most people who use OxiCloud never see this page. It matters if you
+Most people who use Gen Drive never see this page. It matters if you
 help run the server.
 
 There are two levels of responsibility, and the difference only shows
@@ -61,7 +61,7 @@ them.
 ## If there's no owner
 
 A server upgraded from an older release starts without one, because
-OxiCloud won't guess which administrator should hold it.
+Gen Drive won't guess which administrator should hold it.
 
 Everything keeps working except administrator-on-administrator
 changes, which are refused until someone is named. Whoever runs the

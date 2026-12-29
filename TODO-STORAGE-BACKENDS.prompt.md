@@ -8,12 +8,12 @@
 > design; they are not instructions to recreate those systems. In particular,
 > failed work must pause/resume rather than report successful completion.
 >
-> Task 4.2 describes **server-side encryption at rest**: the OxiCloud server
+> Task 4.2 describes **server-side encryption at rest**: the Gen Drive server
 > holds the key and decrypts the content. It is not browser/client end-to-end
 > encryption. The separate [Vault proposal](docs/plan/vault-e2ee.md) covers that
 > remaining feature and is not an implemented capability.
 
-> **Purpose**: This prompt provides Claude Code with full architectural context to implement pluggable blob storage backends (S3, Backblaze B2, MinIO, etc.) for OxiCloud, across 4 phases. All changes MUST respect the existing hexagonal architecture, BLAKE3 dedup system, and coding conventions defined in `CLAUDE.md`.
+> **Purpose**: This prompt provides Claude Code with full architectural context to implement pluggable blob storage backends (S3, Backblaze B2, MinIO, etc.) for Gen Drive, across 4 phases. All changes MUST respect the existing hexagonal architecture, BLAKE3 dedup system, and coding conventions defined in `CLAUDE.md`.
 
 ---
 

@@ -1,6 +1,6 @@
 # OIDC Config Examples
 
-This page collects provider-specific OpenID Connect examples for OxiCloud. Use it together with the base reference in [OIDC / SSO](/config/oidc).
+This page collects provider-specific OpenID Connect examples for Gen Drive. Use it together with the base reference in [OIDC / SSO](/config/oidc).
 
 ## Base Environment Variables
 
@@ -20,14 +20,14 @@ OXICLOUD_OIDC_DISABLE_PASSWORD_LOGIN="false"
 
 ## Authentik
 
-1. Create an OAuth2 or OpenID Connect application for OxiCloud
+1. Create an OAuth2 or OpenID Connect application for Gen Drive
 2. Register `https://your-oxicloud.example.com/api/auth/oidc/callback` as the callback URL
 3. Copy the generated client ID and client secret
 
 ```yaml
 services:
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     environment:
       OXICLOUD_OIDC_ENABLED: "true"
       OXICLOUD_OIDC_PROVIDER_NAME: "Authentik"
@@ -41,14 +41,14 @@ services:
 
 ## Authelia
 
-Configure an OIDC client in Authelia and allow OxiCloud's redirect URI.
+Configure an OIDC client in Authelia and allow Gen Drive's redirect URI.
 
 ```yaml
 identity_providers:
   oidc:
     clients:
       - id: oxicloud
-        description: OxiCloud
+        description: Gen Drive
         public: false
         redirect_uris:
           - https://oxicloud.example.com/api/auth/oidc/callback
@@ -58,7 +58,7 @@ identity_providers:
 ```yaml
 services:
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Authelia"
       OXICLOUD_OIDC_ISSUER_URL: "https://authelia.example.com"
@@ -75,7 +75,7 @@ services:
 ```yaml
 services:
   oxicloud:
-    image: diocrafts/oxicloud:latest
+    image: ghcr.io/geniusdynamics/gen-drive:latest
     environment:
       OXICLOUD_OIDC_PROVIDER_NAME: "Keycloak"
       OXICLOUD_OIDC_ISSUER_URL: "https://keycloak.example.com/realms/your-realm"
@@ -89,7 +89,7 @@ services:
 ### Failed to discover the provider
 
 - Verify the issuer URL exactly matches the provider's discovery URL base
-- Check DNS, TLS, and network reachability from the OxiCloud container or host
+- Check DNS, TLS, and network reachability from the Gen Drive container or host
 
 ### Invalid redirect URI
 

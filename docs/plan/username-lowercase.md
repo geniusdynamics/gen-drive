@@ -2,7 +2,7 @@
 
 ## Context
 
-Feature ask: [issue #691](https://github.com/AtalayaLabs/OxiCloud/issues/691).
+Feature ask: #691.
 Usernames are currently case-sensitive, so `Alice`, `alice`, and `ALICE`
 refer to three different accounts. Users hit this as a login friction —
 they type their name with different capitalization on different clients
@@ -613,7 +613,7 @@ directory) are the ones needing careful review — enumerated above.
 
 ## References
 
-- Issue: [#691](https://github.com/AtalayaLabs/OxiCloud/issues/691)
+- Issue: #691
 - Related feature restrictions today:
   - `validate_username` at
     `src/domain/entities/user.rs:884-916`

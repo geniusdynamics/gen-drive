@@ -2,21 +2,21 @@
 layout: home
 
 hero:
-  name: "OxiCloud"
+  name: "Gen Drive"
   text: "Self-hosted cloud storage"
   tagline: "Files, calendar & contacts — blazingly fast, written in Rust"
   image:
     src: /logo.svg
-    alt: OxiCloud Logo
+    alt: Gen Drive Logo
   actions:
     - theme: brand
       text: Get Started
       link: /guide/installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/DioCrafts/OxiCloud
+      link: https://github.com/geniusdynamics/gen-drive
     - theme: alt
-      text: Why OxiCloud?
+      text: Why Gen Drive?
       link: /guide/
 
 features:

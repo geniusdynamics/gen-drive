@@ -1,6 +1,6 @@
 # Role Hierarchy + Protected Server Owner
 
-Issue: [AtalayaLabs/OxiCloud#690](https://github.com/AtalayaLabs/OxiCloud/issues/690)
+Issue: #690
 
 **Status: IMPLEMENTED** on `feat/admin-vs-owner`. Every suite green:
 unit (977), integration (1037), Hurl API, frontend (438), Playwright

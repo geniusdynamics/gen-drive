@@ -196,7 +196,7 @@ rules:
   operation-2xx-response: off
 
   # The spec carries no `servers` block because the server has no fixed
-  # public origin: OxiCloud is self-hosted, so the base URL is whatever
+  # public origin: Gen Drive is self-hosted, so the base URL is whatever
   # the operator put it behind. A hardcoded `servers` entry would be
   # wrong for every deployment but one.
   no-empty-servers: off

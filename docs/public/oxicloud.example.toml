@@ -1,4 +1,4 @@
-# OxiCloud configuration file.
+# Gen Drive configuration file.
 #
 #   oxicloud --config /etc/oxicloud/oxicloud.toml
 #   OXICLOUD_CONFIG=/etc/oxicloud/oxicloud.toml oxicloud
@@ -82,7 +82,7 @@ host = "smtp.example.org"
 port = 587
 user = "oxicloud@example.org"
 pass = "change-me"
-from = "OxiCloud <oxicloud@example.org>"
+from = "Gen Drive <oxicloud@example.org>"
 tls = "starttls"
 
 [integrations.wopi]

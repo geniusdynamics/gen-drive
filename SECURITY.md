@@ -5,12 +5,10 @@
 Please report security issues through **GitHub Security Advisories** — the
 private-disclosure channel integrated with this repository:
 
-  <https://github.com/EdouardVanbelle/OxiCloud/security/advisories/new>
+  <https://github.com/geniusdynamics/gen-drive/security/advisories/new>
 
 If GitHub isn't a viable channel for you (organisational policy, no GH
-account, etc.), email a maintainer directly at
-<opensource+security@edouard.vanbelle.fr>. Please include the word `security`
-in the subject line so it routes ahead of general project mail.
+account, etc.), contact the maintainers through the repository.
 
 **Please do NOT open public GitHub issues for security vulnerabilities.**
 A public issue makes the finding available to attackers before the fix
@@ -38,7 +36,7 @@ real issue.
 
 ## Response expectations
 
-OxiCloud is maintained by a small volunteer team. Realistic timelines:
+Gen Drive is maintained by a small volunteer team. Realistic timelines:
 
 - **Acknowledgement:** within 5 business days
 - **Initial triage and severity assessment:** within 14 days
@@ -48,8 +46,8 @@ OxiCloud is maintained by a small volunteer team. Realistic timelines:
   the fix has been available on `main` long enough for downstream users
   to update
 
-If you don't hear back within 5 business days, please ping the private
-advisory or resend the email — reports occasionally get missed.
+If you don't hear back within 5 business days, please add a comment to
+the private advisory — reports occasionally get missed.
 
 ## Scope
 
@@ -75,7 +73,7 @@ advisory or resend the email — reports occasionally get missed.
 - Findings that require attacker-controlled physical or root access to
   the server host
 - Vulnerabilities in third-party dependencies that don't have a
-  reachable path from OxiCloud code (report those upstream)
+  reachable path from Gen Drive code (report those upstream)
 
 ## Safe-harbor
 
@@ -90,7 +88,7 @@ under this policy — that means:
 - Giving us reasonable time to fix before publishing
 
 Testing against your own self-hosted instance is always fine. Testing
-against a third-party OxiCloud deployment requires explicit permission
+against a third-party Gen Drive deployment requires explicit permission
 from that deployment's operator.
 
 ## Credit
@@ -190,5 +188,5 @@ Coordinated disclosures we've received and resolved:
   Reported by **Abdurazzoqov Javohir**
   ([@abdurazzoqovjavohir700-dev](https://github.com/abdurazzoqovjavohir700-dev))
   via responsible disclosure; fix landed in
-  [PR #712](https://github.com/AtalayaLabs/OxiCloud/pull/712). Thanks
+  PR #712. Thanks
   for the clear report and the specific remediation suggestion.

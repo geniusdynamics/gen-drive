@@ -16,7 +16,7 @@ import type MarkdownIt from "markdown-it";
 //
 // Same repo the `editLink` already points at + the main branch —
 // keep in sync if the canonical repo ever moves.
-const GITHUB_REPO = "DioCrafts/OxiCloud";
+const GITHUB_REPO = "geniusdynamics/gen-drive";
 const GITHUB_BRANCH = "main";
 
 function rewriteSourceTreeLinks(md: MarkdownIt): void {
@@ -49,13 +49,13 @@ function rewriteSourceTreeLinks(md: MarkdownIt): void {
 }
 
 export default defineConfig({
-  title: "OxiCloud",
+  title: "Gen Drive",
   description: "Self-hosted cloud storage, calendar & contacts — blazingly fast",
 
-  base: "/OxiCloud/",
+  base: "/gen-drive/",
 
   sitemap: {
-    hostname: "https://diocrafts.github.io/OxiCloud",
+    hostname: "https://geniusdynamics.github.io/gen-drive",
     lastmodDateOnly: false,
   },
 
@@ -115,7 +115,7 @@ export default defineConfig({
   },
 
   head: [
-    ["link", { rel: "icon", href: "/OxiCloud/logo.svg" }],
+    ["link", { rel: "icon", href: "/gen-drive/logo.svg" }],
   ],
 
   themeConfig: {
@@ -126,7 +126,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: "https://github.com/DioCrafts/OxiCloud/tree/main/docs/:path",
+      pattern: "https://github.com/geniusdynamics/gen-drive/tree/main/docs/:path",
       text: "Edit this page on GitHub",
     },
 
@@ -154,7 +154,7 @@ export default defineConfig({
         {
           text: "Introduction",
           items: [
-            { text: "What is OxiCloud?", link: "/guide/" },
+            { text: "What is Gen Drive?", link: "/guide/" },
             { text: "Quick Start", link: "/guide/installation" },
           ],
         },
@@ -225,12 +225,12 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: "github", link: "https://github.com/DioCrafts/OxiCloud" },
+      { icon: "github", link: "https://github.com/geniusdynamics/gen-drive" },
     ],
 
     footer: {
       message: "Released under the MIT License.",
-      copyright: "Copyright © 2025-present DioCrafts",
+      copyright: "Copyright © 2026-present Genius Dynamics",
     },
   },
 });

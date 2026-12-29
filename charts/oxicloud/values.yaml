@@ -2,11 +2,11 @@
 replicaCount: 1
 
 image:
-  repository: diocrafts/oxicloud
+  repository: ghcr.io/geniusdynamics/gen-drive
   pullPolicy: IfNotPresent
   tag: "0.9.1"
 
-# cf : https://github.com/AtalayaLabs/OxiCloud/blob/main/example.env
+# cf : https://github.com/geniusdynamics/gen-drive/blob/main/example.env
 envs:
   - name: OXICLOUD_DB_CONNECTION_STRING
     value: "postgres://postgres:postgres@postgres/oxicloud"

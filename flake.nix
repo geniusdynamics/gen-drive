@@ -1,5 +1,5 @@
 {
-  description = "OxiCloud development environment";
+  description = "Gen Drive development environment";
 
   inputs = {
     nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";

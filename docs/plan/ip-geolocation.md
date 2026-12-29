@@ -310,7 +310,7 @@ data's origin. If we ever add an optional fetch helper, it does that.
 ## Attribution — bigger than this feature
 
 CC BY 4.0 requires crediting db-ip.com, and Ed's answer is the About
-dialog. Checking it first surfaced that **OxiCloud makes no user-visible
+dialog. Checking it first surfaced that **Gen Drive makes no user-visible
 third-party attribution today**, and already owes some:
 
 - **Font Awesome Free** icon paths in `lib/icons/registry.ts` are CC BY

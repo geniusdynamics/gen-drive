@@ -143,7 +143,7 @@ async function main() {
     // `swagger-ui-dist` into public/api/openapi/ and stamp a small
     // index.html that points Swagger at ../openapi.json. Zero CDN
     // dependency — every asset the page needs is served from the
-    // same origin as the OxiCloud docs site itself.
+    // same origin as the Gen Drive docs site itself.
     await rm(OPENAPI_HTML_OUT, { recursive: true, force: true });
     await mkdir(OPENAPI_HTML_OUT, { recursive: true });
 
@@ -168,7 +168,7 @@ async function main() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OxiCloud REST API</title>
+  <title>Gen Drive REST API</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="stylesheet" href="./swagger-ui.css" />
@@ -237,7 +237,7 @@ async function main() {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>OxiCloud Message Bus (AsyncAPI)</title>
+  <title>Gen Drive Message Bus (AsyncAPI)</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="./styles.css" />
   <style>html, body { margin: 0; }</style>

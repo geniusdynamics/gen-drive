@@ -501,7 +501,7 @@ KNOWN LIMITATION, not an oversight.
 ## Future — merge with a generic grant-request workflow
 
 `ocm.inbound_shares.state` is a purpose-specific state machine for the
-MVP. If OxiCloud later gains a local pending-approval workflow (Alice
+MVP. If Gen Drive later gains a local pending-approval workflow (Alice
 asks Bob for Read on his folder; Bob approves) — a real
 enterprise-features ask — the natural refactor is to extract a shared
 workflow spine:
